@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">Floaty PDF</string>
+    <!-- MainActivity -->
+    <string name="open_pdf">فتح PDF</string>
+    <string name="enable_floating_mode">تمكين الوضع العائم</string>
+    <string name="permission_rationale">لقراءة ملفات PDF الخاصة بك أثناء استخدام تطبيقات أخرى، يحتاج Floaty PDF إلى إذن لعرض نافذة فوقية.</string>
+    <string name="grant_permission">منح الإذن</string>
+    <string name="why_is_this_needed">لماذا هذا مطلوب؟</string>
+    <string name="about_floating_mode">حول الوضع العائم</string>
+    <string name="floating_mode_explanation">يسمح هذا الإذن لـ Floaty PDF بإظهار نافذة قارئ صغيرة فوق التطبيقات الأخرى. هذا ضروري لتعدد المهام - على سبيل المثال، يمكنك قراءة برنامج تعليمي أو وثائق أثناء التدريب في تطبيق آخر أو تدوين الملاحظات.\n\nنحن نستخدم هذا فقط لإظهار قارئ PDF ولا نجمع بياناتك أبدًا أو نعرض إعلانات.</string>
+    <string name="got_it">فهمت</string>
+    <string name="no_recent_files">لا توجد ملفات حديثة</string>
+    <string name="tap_to_open_pdf">اضغط على الزر لفتح ملف PDF</string>
+    <string name="recent_header">الأخيرة</string>
+    <string name="page_number">صفحة %1$d</string>
+    <string name="unknown">غير معروف</string>
+
+    <!-- FloatingOverlayContent -->
+    <string name="close">إغلاق</string>
+    <string name="page_status">صفحة %1$d / %2$d</string>
+    <string name="add_bookmark">إضافة إشارة مرجعية</string>
+    <string name="bookmarks">الإشارات المرجعية</string>
+    <string name="resize">تغيير الحجم</string>
+    <string name="jump_to_page">الانتقال إلى صفحة</string>
+    <string name="page_range">1 - %1$d</string>
+    <string name="go">انتقال</string>
+    <string name="bookmark_name">اسم الإشارة المرجعية</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="no_bookmarks_saved">لا توجد إشارات مرجعية محفوظة</string>
+    <string name="pdf_page_desc">صفحة PDF %1$d</string>
+
+    <!-- FloatingReaderService -->
+    <string name="notification_title">Floaty PDF نشط</string>
+    <string name="notification_text">نافذة القارئ العائمة مرئية حاليًا.</string>
+    <string name="close_reader">إغلاق القارئ</string>
+    <string name="channel_name">خدمة القارئ العائم</string>
+</resources>

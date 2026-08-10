@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">Floaty PDF</string>
+    <!-- MainActivity -->
+    <string name="open_pdf">Открыть PDF</string>
+    <string name="enable_floating_mode">Включить плавающий режим</string>
+    <string name="permission_rationale">Чтобы читать PDF-файлы во время использования других приложений, Floaty PDF требуется разрешение на отображение окна поверх других окон.</string>
+    <string name="grant_permission">Предоставить разрешение</string>
+    <string name="why_is_this_needed">Зачем это нужно?</string>
+    <string name="about_floating_mode">О плавающем режиме</string>
+    <string name="floating_mode_explanation">Это разрешение позволяет Floaty PDF показывать небольшое окно чтения поверх других приложений. Это важно для многозадачности — например, вы можете читать руководство или документацию, тренируясь в другом приложении или делая заметки.\n\nМы используем это только для показа PDF-ридера и никогда не собираем ваши данные и не показываем рекламу.</string>
+    <string name="got_it">Понятно</string>
+    <string name="no_recent_files">Нет недавних файлов</string>
+    <string name="tap_to_open_pdf">Нажмите кнопку, чтобы открыть PDF</string>
+    <string name="recent_header">Недавние</string>
+    <string name="page_number">Страница %1$d</string>
+    <string name="unknown">Неизвестно</string>
+
+    <!-- FloatingOverlayContent -->
+    <string name="close">Закрыть</string>
+    <string name="page_status">Страница %1$d / %2$d</string>
+    <string name="add_bookmark">Добавить закладку</string>
+    <string name="bookmarks">Закладки</string>
+    <string name="resize">Изменить размер</string>
+    <string name="jump_to_page">Перейти к странице</string>
+    <string name="page_range">1 - %1$d</string>
+    <string name="go">Перейти</string>
+    <string name="bookmark_name">Название закладки</string>
+    <string name="save">Сохранить</string>
+    <string name="delete">Удалить</string>
+    <string name="no_bookmarks_saved">Нет сохраненных закладок</string>
+    <string name="pdf_page_desc">Страница PDF %1$d</string>
+
+    <!-- FloatingReaderService -->
+    <string name="notification_title">Floaty PDF активен</string>
+    <string name="notification_text">Плавающее окно чтения в данный момент отображается.</string>
+    <string name="close_reader">Закрыть читалку</string>
+    <string name="channel_name">Служба плавающего чтения</string>
+</resources>

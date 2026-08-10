@@ -31,6 +31,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 
+import androidx.compose.ui.res.stringResource
+import com.nootek.pdf_reader.R
+
 @Composable
 fun FloatingOverlayContent(
     viewModel: PdfViewModel,
@@ -95,11 +98,11 @@ fun FloatingOverlayContent(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     IconButton(onClick = onClose) {
-                        Icon(Icons.Default.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                        Icon(Icons.Default.Close, contentDescription = stringResource(id = R.string.close), tint = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                     
                     Text(
-                        text = "Page ${if (totalPages > 0) currentPage + 1 else 0} / $totalPages",
+                        text = stringResource(id = R.string.page_status, if (totalPages > 0) currentPage + 1 else 0, totalPages),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -113,10 +116,10 @@ fun FloatingOverlayContent(
 
                     Row {
                         IconButton(onClick = { if (totalPages > 0) showAddBookmarkDialog = true }) {
-                            Icon(Icons.Default.BookmarkAdd, contentDescription = "Add Bookmark", tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                            Icon(Icons.Default.BookmarkAdd, contentDescription = stringResource(id = R.string.add_bookmark), tint = MaterialTheme.colorScheme.onPrimaryContainer)
                         }
                         IconButton(onClick = { showBookmarksList = !showBookmarksList }) {
-                            Icon(Icons.Default.Bookmark, contentDescription = "Bookmarks", tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                            Icon(Icons.Default.Bookmark, contentDescription = stringResource(id = R.string.bookmarks), tint = MaterialTheme.colorScheme.onPrimaryContainer)
                         }
                     }
                 }
@@ -173,7 +176,7 @@ fun FloatingOverlayContent(
                 ) {
                     Icon(
                         Icons.Default.AspectRatio,
-                        contentDescription = "Resize",
+                        contentDescription = stringResource(id = R.string.resize),
                         modifier = Modifier
                             .padding(end = 4.dp)
                             .size(20.dp)
@@ -200,13 +203,13 @@ fun FloatingOverlayContent(
             // Custom Modals
             if (showJumpDialog) {
                 CustomModal(
-                    title = "Jump to Page",
+                    title = stringResource(id = R.string.jump_to_page),
                     onDismiss = { showJumpDialog = false }
                 ) {
                     TextField(
                         value = jumpPageInput,
                         onValueChange = { if (it.all { char -> char.isDigit() }) jumpPageInput = it },
-                        placeholder = { Text("1 - $totalPages") },
+                        placeholder = { Text(stringResource(id = R.string.page_range, totalPages)) },
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -221,19 +224,19 @@ fun FloatingOverlayContent(
                             }
                         },
                         modifier = Modifier.align(Alignment.End)
-                    ) { Text("Go") }
+                    ) { Text(stringResource(id = R.string.go)) }
                 }
             }
 
             if (showAddBookmarkDialog) {
                 CustomModal(
-                    title = "Add Bookmark",
+                    title = stringResource(id = R.string.add_bookmark),
                     onDismiss = { showAddBookmarkDialog = false }
                 ) {
                     TextField(
                         value = bookmarkNameInput,
                         onValueChange = { bookmarkNameInput = it },
-                        placeholder = { Text("Bookmark name") },
+                        placeholder = { Text(stringResource(id = R.string.bookmark_name)) },
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -246,7 +249,7 @@ fun FloatingOverlayContent(
                             }
                         },
                         modifier = Modifier.align(Alignment.End)
-                    ) { Text("Save") }
+                    ) { Text(stringResource(id = R.string.save)) }
                 }
             }
 
@@ -267,9 +270,9 @@ fun FloatingOverlayContent(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("Bookmarks", fontWeight = FontWeight.Bold)
+                            Text(stringResource(id = R.string.bookmarks), fontWeight = FontWeight.Bold)
                             IconButton(onClick = { showBookmarksList = false }) {
-                                Icon(Icons.Default.Close, contentDescription = "Close")
+                                Icon(Icons.Default.Close, contentDescription = stringResource(id = R.string.close))
                             }
                         }
                         HorizontalDivider()
@@ -277,11 +280,11 @@ fun FloatingOverlayContent(
                             items(bookmarks.size) { index ->
                                 val bookmark = bookmarks[index]
                                 ListItem(
-                                    headlineContent = { Text(bookmark.note ?: "Page ${bookmark.pageNumber + 1}") },
-                                    supportingContent = { Text("Page ${bookmark.pageNumber + 1}") },
+                                    headlineContent = { Text(bookmark.note ?: stringResource(id = R.string.page_number, bookmark.pageNumber + 1)) },
+                                    supportingContent = { Text(stringResource(id = R.string.page_number, bookmark.pageNumber + 1)) },
                                     trailingContent = {
                                         IconButton(onClick = { viewModel.deleteBookmark(bookmark) }) {
-                                            Icon(Icons.Default.Delete, contentDescription = "Delete")
+                                            Icon(Icons.Default.Delete, contentDescription = stringResource(id = R.string.delete))
                                         }
                                     },
                                     modifier = Modifier.clickable {
@@ -295,7 +298,7 @@ fun FloatingOverlayContent(
                             if (bookmarks.isEmpty()) {
                                 item {
                                     Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-                                        Text("No bookmarks saved")
+                                        Text(stringResource(id = R.string.no_bookmarks_saved))
                                     }
                                 }
                             }
@@ -424,7 +427,7 @@ fun PdfPageItem(
                 if (bitmap != null) {
                     Image(
                         bitmap = bitmap.asImageBitmap(),
-                        contentDescription = "PDF Page $pageIndex",
+                        contentDescription = stringResource(id = R.string.pdf_page_desc, pageIndex),
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(aspectRatio / scale)

@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">Floaty PDF</string>
+    <!-- MainActivity -->
+    <string name="open_pdf">Buka PDF</string>
+    <string name="enable_floating_mode">Aktifkan Mode Mengambang</string>
+    <string name="permission_rationale">Untuk membaca PDF Anda saat menggunakan aplikasi lain, Floaty PDF memerlukan izin untuk menampilkan jendela hamparan.</string>
+    <string name="grant_permission">Berikan Izin</string>
+    <string name="why_is_this_needed">Mengapa ini diperlukan?</string>
+    <string name="about_floating_mode">Tentang Mode Mengambang</string>
+    <string name="floating_mode_explanation">Izin ini memungkinkan Floaty PDF menampilkan jendela pembaca kecil di atas aplikasi lain. Ini sangat penting untuk multitasking—misalnya, Anda dapat membaca tutorial atau dokumentasi sambil berlatih di aplikasi lain atau membuat catatan.\n\nKami hanya menggunakan ini untuk menampilkan pembaca PDF dan tidak pernah mengumpulkan data Anda atau menampilkan iklan.</string>
+    <string name="got_it">Mengerti</string>
+    <string name="no_recent_files">Tidak ada file terbaru</string>
+    <string name="tap_to_open_pdf">Ketuk tombol untuk membuka PDF</string>
+    <string name="recent_header">Terbaru</string>
+    <string name="page_number">Halaman %1$d</string>
+    <string name="unknown">Tidak dikenal</string>
+
+    <!-- FloatingOverlayContent -->
+    <string name="close">Tutup</string>
+    <string name="page_status">Halaman %1$d / %2$d</string>
+    <string name="add_bookmark">Tambah Bookmark</string>
+    <string name="bookmarks">Bookmark</string>
+    <string name="resize">Ubah Ukuran</string>
+    <string name="jump_to_page">Lompat ke Halaman</string>
+    <string name="page_range">1 - %1$d</string>
+    <string name="go">Buka</string>
+    <string name="bookmark_name">Nama bookmark</string>
+    <string name="save">Simpan</string>
+    <string name="delete">Hapus</string>
+    <string name="no_bookmarks_saved">Tidak ada bookmark yang disimpan</string>
+    <string name="pdf_page_desc">Halaman PDF %1$d</string>
+
+    <!-- FloatingReaderService -->
+    <string name="notification_title">Floaty PDF Aktif</string>
+    <string name="notification_text">Jendela pembaca mengambang saat ini terlihat.</string>
+    <string name="close_reader">Tutup Pembaca</string>
+    <string name="channel_name">Layanan Pembaca Mengambang</string>
+</resources>

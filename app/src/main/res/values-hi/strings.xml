@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">Floaty PDF</string>
+    <!-- MainActivity -->
+    <string name="open_pdf">PDF खोलें</string>
+    <string name="enable_floating_mode">फ्लोटिंग मोड सक्षम करें</string>
+    <string name="permission_rationale">अन्य ऐप्स का उपयोग करते समय आपके PDF पढ़ने के लिए, Floaty PDF को ओवरले विंडो प्रदर्शित करने की अनुमति की आवश्यकता है।</string>
+    <string name="grant_permission">अनुमति दें</string>
+    <string name="why_is_this_needed">इसकी आवश्यकता क्यों है?</string>
+    <string name="about_floating_mode">फ्लोटिंग मोड के बारे में</string>
+    <string name="floating_mode_explanation">यह अनुमति Floaty PDF को अन्य ऐप्स के ऊपर एक छोटी रीडर विंडो दिखाने की अनुमति देती है। यह मल्टीटास्किंग के लिए आवश्यक है—उदाहरण के लिए, आप किसी अन्य ऐप में अभ्यास करते समय या नोट्स लेते समय ट्यूटोरियल या दस्तावेज़ पढ़ सकते हैं।\n\nहम इसका उपयोग केवल PDF रीडर दिखाने के लिए करते हैं और कभी भी आपका डेटा एकत्र नहीं करते हैं या विज्ञापन नहीं दिखाते हैं।</string>
+    <string name="got_it">समझ गया</string>
+    <string name="no_recent_files">कोई हाल की फ़ाइलें नहीं</string>
+    <string name="tap_to_open_pdf">PDF खोलने के लिए बटन पर टैप करें</string>
+    <string name="recent_header">हाल ही में</string>
+    <string name="page_number">पृष्ठ %1$d</string>
+    <string name="unknown">अज्ञात</string>
+
+    <!-- FloatingOverlayContent -->
+    <string name="close">बंद करें</string>
+    <string name="page_status">पृष्ठ %1$d / %2$d</string>
+    <string name="add_bookmark">बुकमार्क जोड़ें</string>
+    <string name="bookmarks">बुकमार्क</string>
+    <string name="resize">आकार बदलें</string>
+    <string name="jump_to_page">पृष्ठ पर जाएँ</string>
+    <string name="page_range">1 - %1$d</string>
+    <string name="go">जाएँ</string>
+    <string name="bookmark_name">बुकमार्क का नाम</string>
+    <string name="save">सहेजें</string>
+    <string name="delete">हटाएँ</string>
+    <string name="no_bookmarks_saved">कोई बुकमार्क सहेजा नहीं गया</string>
+    <string name="pdf_page_desc">PDF पृष्ठ %1$d</string>
+
+    <!-- FloatingReaderService -->
+    <string name="notification_title">Floaty PDF सक्रिय</string>
+    <string name="notification_text">फ्लोटिंग रीडर विंडो वर्तमान में दिखाई दे रही है।</string>
+    <string name="close_reader">रीडर बंद करें</string>
+    <string name="channel_name">फ्लोटिंग रीडर सेवा</string>
+</resources>

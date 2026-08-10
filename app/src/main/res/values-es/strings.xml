@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">Floaty PDF</string>
+    <!-- MainActivity -->
+    <string name="open_pdf">Abrir PDF</string>
+    <string name="enable_floating_mode">Habilitar modo flotante</string>
+    <string name="permission_rationale">Para leer sus PDF mientras usa otras aplicaciones, Floaty PDF necesita permiso para mostrar una ventana superpuesta.</string>
+    <string name="grant_permission">Conceder permiso</string>
+    <string name="why_is_this_needed">¿Por qué es necesario?</string>
+    <string name="about_floating_mode">Acerca del modo flotante</string>
+    <string name="floating_mode_explanation">Este permiso permite a Floaty PDF mostrar una pequeña ventana de lector encima de otras aplicaciones. Esto es esencial para la multitarea; por ejemplo, puede leer un tutorial o documentación mientras practica en otra aplicación o toma notas.\n\nSolo usamos esto para mostrar el lector de PDF y nunca recopilamos sus datos ni mostramos anuncios.</string>
+    <string name="got_it">Entendido</string>
+    <string name="no_recent_files">No hay archivos recientes</string>
+    <string name="tap_to_open_pdf">Toque el botón para abrir un PDF</string>
+    <string name="recent_header">Recientes</string>
+    <string name="page_number">Página %1$d</string>
+    <string name="unknown">Desconocido</string>
+
+    <!-- FloatingOverlayContent -->
+    <string name="close">Cerrar</string>
+    <string name="page_status">Página %1$d / %2$d</string>
+    <string name="add_bookmark">Añadir marcador</string>
+    <string name="bookmarks">Marcadores</string>
+    <string name="resize">Redimensionar</string>
+    <string name="jump_to_page">Saltar a la página</string>
+    <string name="page_range">1 - %1$d</string>
+    <string name="go">Ir</string>
+    <string name="bookmark_name">Nombre del marcador</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Eliminar</string>
+    <string name="no_bookmarks_saved">No hay marcadores guardados</string>
+    <string name="pdf_page_desc">Página PDF %1$d</string>
+
+    <!-- FloatingReaderService -->
+    <string name="notification_title">Floaty PDF activo</string>
+    <string name="notification_text">La ventana del lector flotante es visible actualmente.</string>
+    <string name="close_reader">Cerrar lector</string>
+    <string name="channel_name">Servicio de lector flotante</string>
+</resources>

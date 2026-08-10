@@ -13,6 +13,8 @@ import com.nootek.pdf_reader.ui.overlay.FloatingOverlayContent
 import com.nootek.pdf_reader.ui.overlay.OverlayController
 import com.nootek.pdf_reader.ui.overlay.PdfViewModel
 
+import com.nootek.pdf_reader.R
+
 class FloatingReaderService : LifecycleService() {
 
     private lateinit var overlayController: OverlayController
@@ -70,20 +72,20 @@ class FloatingReaderService : LifecycleService() {
         val stopPendingIntent = PendingIntent.getService(this, 0, stopIntent, PendingIntent.FLAG_IMMUTABLE)
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Floaty PDF Active")
-            .setContentText("The floating reader window is currently visible.")
+            .setContentTitle(getString(R.string.notification_title))
+            .setContentText(getString(R.string.notification_text))
             .setSmallIcon(android.R.drawable.ic_menu_view)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
             .setContentIntent(pendingIntent)
-            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Close Reader", stopPendingIntent)
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, getString(R.string.close_reader), stopPendingIntent)
             .build()
     }
 
     private fun createNotificationChannel() {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Floating Reader Service",
+            getString(R.string.channel_name),
             NotificationManager.IMPORTANCE_LOW,
         )
         val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager

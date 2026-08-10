@@ -33,6 +33,8 @@ import com.nootek.pdf_reader.data.model.RecentFile
 import com.nootek.pdf_reader.service.FloatingReaderService
 import com.nootek.pdf_reader.ui.MainViewModel
 
+import androidx.compose.ui.res.stringResource
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,7 +69,7 @@ fun MainScreen(viewModel: MainViewModel = viewModel()) {
             CenterAlignedTopAppBar(
                 title = { 
                     Text(
-                        "Floaty PDF", 
+                        stringResource(id = R.string.app_name), 
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.headlineMedium
                     ) 
@@ -88,7 +90,7 @@ fun MainScreen(viewModel: MainViewModel = viewModel()) {
                     }
                 },
                 icon = { Icon(painterResource(id = R.drawable.ic_pdf), contentDescription = null) },
-                text = { Text("Open PDF") },
+                text = { Text(stringResource(id = R.string.open_pdf)) },
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
@@ -151,13 +153,13 @@ fun PermissionRationaleCard(onGrantClick: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    "Enable Floating Mode",
+                    stringResource(id = R.string.enable_floating_mode),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    "To read your PDFs while using other apps, Floaty PDF needs permission to display an overlay window.",
+                    stringResource(id = R.string.permission_rationale),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -167,10 +169,10 @@ fun PermissionRationaleCard(onGrantClick: () -> Unit) {
                     onClick = onGrantClick,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Grant Permission")
+                    Text(stringResource(id = R.string.grant_permission))
                 }
                 TextButton(onClick = { showHelpDialog = true }) {
-                    Text("Why is this needed?", style = MaterialTheme.typography.labelMedium)
+                    Text(stringResource(id = R.string.why_is_this_needed), style = MaterialTheme.typography.labelMedium)
                 }
             }
         }
@@ -179,18 +181,13 @@ fun PermissionRationaleCard(onGrantClick: () -> Unit) {
     if (showHelpDialog) {
         AlertDialog(
             onDismissRequest = { showHelpDialog = false },
-            title = { Text("About Floating Mode") },
+            title = { Text(stringResource(id = R.string.about_floating_mode)) },
             text = {
-                Text(
-                    "This permission allows Floaty PDF to show a small reader window on top of other apps. " +
-                    "This is essential for multitasking—for example, you can read a tutorial or documentation while " +
-                    "practicing in another app or taking notes.\n\n" +
-                    "We only use this to show the PDF reader and never collect your data or show ads."
-                )
+                Text(stringResource(id = R.string.floating_mode_explanation))
             },
             confirmButton = {
                 TextButton(onClick = { showHelpDialog = false }) {
-                    Text("Got it")
+                    Text(stringResource(id = R.string.got_it))
                 }
             }
         )
@@ -209,12 +206,12 @@ fun EmptyState() {
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                "No recent files",
+                stringResource(id = R.string.no_recent_files),
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                "Tap the button to open a PDF",
+                stringResource(id = R.string.tap_to_open_pdf),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
             )
@@ -230,7 +227,7 @@ fun RecentFilesList(files: List<RecentFile>, onClick: (RecentFile) -> Unit) {
     ) {
         item {
             Text(
-                "Recent",
+                stringResource(id = R.string.recent_header),
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.padding(bottom = 8.dp),
                 color = MaterialTheme.colorScheme.primary
@@ -252,7 +249,7 @@ fun RecentFilesList(files: List<RecentFile>, onClick: (RecentFile) -> Unit) {
                             fontWeight = FontWeight.Medium
                         ) 
                     },
-                    supportingContent = { Text("Page ${file.currentPage + 1}") },
+                    supportingContent = { Text(stringResource(id = R.string.page_number, file.currentPage + 1)) },
                     leadingContent = {
                         Icon(
                             painterResource(id = R.drawable.ic_pdf),
@@ -276,7 +273,7 @@ private fun startFloatingService(context: Context, uri: Uri) {
 }
 
 private fun getFileName(uri: Uri, context: Context): String {
-    var name = "Unknown"
+    var name = context.getString(R.string.unknown)
     context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
         val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
         if (cursor.moveToFirst()) {

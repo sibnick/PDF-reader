@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">Floaty PDF</string>
+    <!-- MainActivity -->
+    <string name="open_pdf">PDFを開く</string>
+    <string name="enable_floating_mode">フローティングモードを有効にする</string>
+    <string name="permission_rationale">他のアプリを使用しながらPDFを読み取るために、Floaty PDFにはオーバーレイウィンドウを表示する許可が必要です。</string>
+    <string name="grant_permission">権限を許可</string>
+    <string name="why_is_this_needed">なぜこれが必要なのですか？</string>
+    <string name="about_floating_mode">フローティングモードについて</string>
+    <string name="floating_mode_explanation">この権限により、Floaty PDFは他のアプリの上に小さなリーダーウィンドウを表示できます。これはマルチタスクに不可欠です。たとえば、別のアプリで練習したりメモを取ったりしながら、チュートリアルやドキュメントを読むことができます。\n\nこれはPDFリーダーを表示するためにのみ使用され、データの収集や広告の表示は一切行われません。</string>
+    <string name="got_it">了解</string>
+    <string name="no_recent_files">最近のファイルはありません</string>
+    <string name="tap_to_open_pdf">ボタンをタップしてPDFを開きます</string>
+    <string name="recent_header">最近</string>
+    <string name="page_number">%1$d ページ</string>
+    <string name="unknown">不明</string>
+
+    <!-- FloatingOverlayContent -->
+    <string name="close">閉じる</string>
+    <string name="page_status">%1$d / %2$d ページ</string>
+    <string name="add_bookmark">ブックマークを追加</string>
+    <string name="bookmarks">ブックマーク</string>
+    <string name="resize">サイズ変更</string>
+    <string name="jump_to_page">ページに移動</string>
+    <string name="page_range">1 - %1$d</string>
+    <string name="go">移動</string>
+    <string name="bookmark_name">ブックマーク名</string>
+    <string name="save">保存</string>
+    <string name="delete">削除</string>
+    <string name="no_bookmarks_saved">ブックマークが保存されていません</string>
+    <string name="pdf_page_desc">PDF %1$d ページ</string>
+
+    <!-- FloatingReaderService -->
+    <string name="notification_title">Floaty PDF アクティブ</string>
+    <string name="notification_text">フローティングリーダーウィンドウが表示されています。</string>
+    <string name="close_reader">リーダーを閉じる</string>
+    <string name="channel_name">フローティングリーダーサービス</string>
+</resources>

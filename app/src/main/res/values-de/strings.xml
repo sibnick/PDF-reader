@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">Floaty PDF</string>
+    <!-- MainActivity -->
+    <string name="open_pdf">PDF öffnen</string>
+    <string name="enable_floating_mode">Schwebenden Modus aktivieren</string>
+    <string name="permission_rationale">Um Ihre PDFs zu lesen, während Sie andere Apps verwenden, benötigt Floaty PDF die Erlaubnis, ein Überlagerungsfenster anzuzeigen.</string>
+    <string name="grant_permission">Berechtigung erteilen</string>
+    <string name="why_is_this_needed">Warum ist das erforderlich?</string>
+    <string name="about_floating_mode">Über den schwebenden Modus</string>
+    <string name="floating_mode_explanation">Diese Berechtigung ermöglicht es Floaty PDF, ein kleines Reader-Fenster über anderen Apps anzuzeigen. Dies ist für das Multitasking unerlässlich – Sie können beispielsweise ein Tutorial oder eine Dokumentation lesen, während Sie in einer anderen App üben oder sich Notizen machen.\n\nWir verwenden dies nur, um den PDF-Reader anzuzeigen, und sammeln niemals Ihre Daten oder zeigen Werbung an.</string>
+    <string name="got_it">Verstanden</string>
+    <string name="no_recent_files">Keine aktuellen Dateien</string>
+    <string name="tap_to_open_pdf">Tippen Sie auf die Schaltfläche, um ein PDF zu öffnen</string>
+    <string name="recent_header">Aktuell</string>
+    <string name="page_number">Seite %1$d</string>
+    <string name="unknown">Unbekannt</string>
+
+    <!-- FloatingOverlayContent -->
+    <string name="close">Schließen</string>
+    <string name="page_status">Seite %1$d / %2$d</string>
+    <string name="add_bookmark">Lesezeichen hinzufügen</string>
+    <string name="bookmarks">Lesezeichen</string>
+    <string name="resize">Größe ändern</string>
+    <string name="jump_to_page">Zu Seite springen</string>
+    <string name="page_range">1 - %1$d</string>
+    <string name="go">Los</string>
+    <string name="bookmark_name">Lesezeichenname</string>
+    <string name="save">Speichern</string>
+    <string name="delete">Löschen</string>
+    <string name="no_bookmarks_saved">Keine Lesezeichen gespeichert</string>
+    <string name="pdf_page_desc">PDF-Seite %1$d</string>
+
+    <!-- FloatingReaderService -->
+    <string name="notification_title">Floaty PDF aktiv</string>
+    <string name="notification_text">Das schwebende Reader-Fenster ist derzeit sichtbar.</string>
+    <string name="close_reader">Reader schließen</string>
+    <string name="channel_name">Floating Reader Service</string>
+</resources>

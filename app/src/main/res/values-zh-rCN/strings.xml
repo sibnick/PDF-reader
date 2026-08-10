@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">Floaty PDF</string>
+    <!-- MainActivity -->
+    <string name="open_pdf">打开 PDF</string>
+    <string name="enable_floating_mode">启用悬浮模式</string>
+    <string name="permission_rationale">为了在利用其他应用时阅读 PDF，Floaty PDF 需要显示悬浮窗的权限。</string>
+    <string name="grant_permission">授予权限</string>
+    <string name="why_is_this_needed">为什么需要这个？</string>
+    <string name="about_floating_mode">关于悬浮模式</string>
+    <string name="floating_mode_explanation">此权限允许 Floaty PDF 在其他应用之上显示一个小阅读器窗口。这对于多任务处理至关重要——例如，您可以边在另一个应用中练习或做笔记，边阅读教程或文档。\n\n我们仅使用此权限来显示 PDF 阅读器，绝不会收集您的数据或显示广告。</string>
+    <string name="got_it">知道了</string>
+    <string name="no_recent_files">没有最近的文件</string>
+    <string name="tap_to_open_pdf">点击按钮以打开 PDF</string>
+    <string name="recent_header">最近</string>
+    <string name="page_number">第 %1$d 页</string>
+    <string name="unknown">未知</string>
+
+    <!-- FloatingOverlayContent -->
+    <string name="close">关闭</string>
+    <string name="page_status">第 %1$d / %2$d 页</string>
+    <string name="add_bookmark">添加书签</string>
+    <string name="bookmarks">书签</string>
+    <string name="resize">调整大小</string>
+    <string name="jump_to_page">跳至页面</string>
+    <string name="page_range">1 - %1$d</string>
+    <string name="go">前往</string>
+    <string name="bookmark_name">书签名称</string>
+    <string name="save">保存</string>
+    <string name="delete">删除</string>
+    <string name="no_bookmarks_saved">未保存书签</string>
+    <string name="pdf_page_desc">PDF 第 %1$d 页</string>
+
+    <!-- FloatingReaderService -->
+    <string name="notification_title">Floaty PDF 已激活</string>
+    <string name="notification_text">悬浮阅读器窗口当前可见。</string>
+    <string name="close_reader">关闭阅读器</string>
+    <string name="channel_name">悬浮阅读器服务</string>
+</resources>

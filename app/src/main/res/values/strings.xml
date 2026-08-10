@@ -1,4 +1,40 @@
 <resources>
     <string name="app_name">Floaty PDF</string>
-    <string name="fgs_justification">This service maintains the floating PDF reader window to allow multitasking across other applications.</string>
+    <string name="fgs_justification" translatable="false">This service maintains the floating PDF reader window to allow multitasking across other applications.</string>
+
+    <!-- MainActivity -->
+    <string name="open_pdf">Open PDF</string>
+    <string name="enable_floating_mode">Enable Floating Mode</string>
+    <string name="permission_rationale">To read your PDFs while using other apps, Floaty PDF needs permission to display an overlay window.</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="why_is_this_needed">Why is this needed?</string>
+    <string name="about_floating_mode">About Floating Mode</string>
+    <string name="floating_mode_explanation">This permission allows Floaty PDF to show a small reader window on top of other apps. This is essential for multitasking—for example, you can read a tutorial or documentation while practicing in another app or taking notes.\n\nWe only use this to show the PDF reader and never collect your data or show ads.</string>
+    <string name="got_it">Got it</string>
+    <string name="no_recent_files">No recent files</string>
+    <string name="tap_to_open_pdf">Tap the button to open a PDF</string>
+    <string name="recent_header">Recent</string>
+    <string name="page_number">Page %1$d</string>
+    <string name="unknown">Unknown</string>
+
+    <!-- FloatingOverlayContent -->
+    <string name="close">Close</string>
+    <string name="page_status">Page %1$d / %2$d</string>
+    <string name="add_bookmark">Add Bookmark</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="resize">Resize</string>
+    <string name="jump_to_page">Jump to Page</string>
+    <string name="page_range">1 - %1$d</string>
+    <string name="go">Go</string>
+    <string name="bookmark_name">Bookmark name</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="no_bookmarks_saved">No bookmarks saved</string>
+    <string name="pdf_page_desc">PDF Page %1$d</string>
+
+    <!-- FloatingReaderService -->
+    <string name="notification_title">Floaty PDF Active</string>
+    <string name="notification_text">The floating reader window is currently visible.</string>
+    <string name="close_reader">Close Reader</string>
+    <string name="channel_name">Floating Reader Service</string>
 </resources>
