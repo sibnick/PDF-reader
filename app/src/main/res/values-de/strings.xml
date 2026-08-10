@@ -12,6 +12,8 @@
     <string name="no_recent_files">Keine aktuellen Dateien</string>
     <string name="tap_to_open_pdf">Tippen Sie auf die Schaltfläche, um ein PDF zu öffnen</string>
     <string name="recent_header">Aktuell</string>
+    <string name="clear_history">Alles löschen</string>
+    <string name="remove_from_history">Aus dem Verlauf entfernen</string>
     <string name="page_number">Seite %1$d</string>
     <string name="unknown">Unbekannt</string>
 

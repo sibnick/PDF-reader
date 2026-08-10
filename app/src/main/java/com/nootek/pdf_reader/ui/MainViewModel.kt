@@ -22,4 +22,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             recentFileDao.insertRecentFile(RecentFile(uri = uri, fileName = name))
         }
     }
+
+    fun removeRecentFile(recentFile: RecentFile) {
+        viewModelScope.launch {
+            recentFileDao.deleteRecentFile(recentFile)
+        }
+    }
+
+    fun clearHistory() {
+        viewModelScope.launch {
+            recentFileDao.deleteAllRecentFiles()
+        }
+    }
 }

@@ -12,6 +12,8 @@
     <string name="no_recent_files">कोई हाल की फ़ाइलें नहीं</string>
     <string name="tap_to_open_pdf">PDF खोलने के लिए बटन पर टैप करें</string>
     <string name="recent_header">हाल ही में</string>
+    <string name="clear_history">सभी साफ़ करें</string>
+    <string name="remove_from_history">इतिहास से निकालें</string>
     <string name="page_number">पृष्ठ %1$d</string>
     <string name="unknown">अज्ञात</string>
 

@@ -12,6 +12,8 @@
     <string name="no_recent_files">没有最近的文件</string>
     <string name="tap_to_open_pdf">点击按钮以打开 PDF</string>
     <string name="recent_header">最近</string>
+    <string name="clear_history">全部清除</string>
+    <string name="remove_from_history">从历史记录中移除</string>
     <string name="page_number">第 %1$d 页</string>
     <string name="unknown">未知</string>
 

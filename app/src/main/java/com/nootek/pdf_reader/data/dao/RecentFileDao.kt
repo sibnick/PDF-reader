@@ -1,6 +1,7 @@
 package com.nootek.pdf_reader.data.dao
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -14,4 +15,10 @@ interface RecentFileDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertRecentFile(recentFile: RecentFile)
+
+    @Delete
+    suspend fun deleteRecentFile(recentFile: RecentFile)
+
+    @Query("DELETE FROM recent_files")
+    suspend fun deleteAllRecentFiles()
 }

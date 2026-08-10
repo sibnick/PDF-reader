@@ -28,11 +28,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.core.net.toUri
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.nootek.pdf_reader.ui.theme.PDFreaderTheme
 import com.nootek.pdf_reader.data.model.RecentFile
 import com.nootek.pdf_reader.service.FloatingReaderService
 import com.nootek.pdf_reader.ui.MainViewModel
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.ui.res.stringResource
 
 class MainActivity : ComponentActivity() {
@@ -51,6 +56,24 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainScreen(viewModel: MainViewModel = viewModel()) {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    
+    var hasOverlayPermission by remember { 
+        mutableStateOf(Settings.canDrawOverlays(context)) 
+    }
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                hasOverlayPermission = Settings.canDrawOverlays(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
     val recentFiles by viewModel.recentFiles.collectAsState()
     
     val filePickerLauncher = rememberLauncherForActivityResult(
@@ -82,7 +105,7 @@ fun MainScreen(viewModel: MainViewModel = viewModel()) {
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = {
-                    if (!Settings.canDrawOverlays(context)) {
+                    if (!hasOverlayPermission) {
                         val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context.packageName}".toUri())
                         context.startActivity(intent)
                     } else {
@@ -110,7 +133,7 @@ fun MainScreen(viewModel: MainViewModel = viewModel()) {
                 )
                 .padding(padding)
         ) {
-            if (!Settings.canDrawOverlays(context)) {
+            if (!hasOverlayPermission) {
                 PermissionRationaleCard {
                     val intent = Intent(
                         Settings.ACTION_MANAGE_OVERLAY_PERMISSION, 
@@ -121,7 +144,12 @@ fun MainScreen(viewModel: MainViewModel = viewModel()) {
             } else if (recentFiles.isEmpty()) {
                 EmptyState()
             } else {
-                RecentFilesList(recentFiles) { startFloatingService(context, it.uri.toUri()) }
+                RecentFilesList(
+                    files = recentFiles,
+                    onClick = { startFloatingService(context, it.uri.toUri()) },
+                    onRemove = { viewModel.removeRecentFile(it) },
+                    onClearAll = { viewModel.clearHistory() }
+                )
             }
         }
     }
@@ -220,18 +248,37 @@ fun EmptyState() {
 }
 
 @Composable
-fun RecentFilesList(files: List<RecentFile>, onClick: (RecentFile) -> Unit) {
+fun RecentFilesList(
+    files: List<RecentFile>,
+    onClick: (RecentFile) -> Unit,
+    onRemove: (RecentFile) -> Unit,
+    onClearAll: () -> Unit
+) {
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item {
-            Text(
-                stringResource(id = R.string.recent_header),
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.padding(bottom = 8.dp),
-                color = MaterialTheme.colorScheme.primary
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    stringResource(id = R.string.recent_header),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                TextButton(onClick = onClearAll) {
+                    Text(
+                        stringResource(id = R.string.clear_history),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
         }
         items(files) { file ->
             Card(
@@ -256,6 +303,15 @@ fun RecentFilesList(files: List<RecentFile>, onClick: (RecentFile) -> Unit) {
                             contentDescription = null,
                             tint = Color(0xFFE53935) // PDF Red color
                         )
+                    },
+                    trailingContent = {
+                        IconButton(onClick = { onRemove(file) }) {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = stringResource(id = R.string.remove_from_history),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                            )
+                        }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent)
                 )

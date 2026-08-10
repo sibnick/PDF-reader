@@ -12,6 +12,8 @@
     <string name="no_recent_files">최근 파일 없음</string>
     <string name="tap_to_open_pdf">버튼을 눌러 PDF를 엽니다</string>
     <string name="recent_header">최근</string>
+    <string name="clear_history">모두 지우기</string>
+    <string name="remove_from_history">기록에서 제거</string>
     <string name="page_number">%1$d 페이지</string>
     <string name="unknown">알 수 없음</string>
 

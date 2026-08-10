@@ -12,6 +12,8 @@
     <string name="no_recent_files">Tidak ada file terbaru</string>
     <string name="tap_to_open_pdf">Ketuk tombol untuk membuka PDF</string>
     <string name="recent_header">Terbaru</string>
+    <string name="clear_history">Hapus Semua</string>
+    <string name="remove_from_history">Hapus dari riwayat</string>
     <string name="page_number">Halaman %1$d</string>
     <string name="unknown">Tidak dikenal</string>
 

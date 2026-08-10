@@ -12,6 +12,8 @@
     <string name="no_recent_files">Нет недавних файлов</string>
     <string name="tap_to_open_pdf">Нажмите кнопку, чтобы открыть PDF</string>
     <string name="recent_header">Недавние</string>
+    <string name="clear_history">Очистить все</string>
+    <string name="remove_from_history">Удалить из истории</string>
     <string name="page_number">Страница %1$d</string>
     <string name="unknown">Неизвестно</string>
 

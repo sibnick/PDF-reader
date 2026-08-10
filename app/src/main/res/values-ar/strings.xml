@@ -12,6 +12,8 @@
     <string name="no_recent_files">لا توجد ملفات حديثة</string>
     <string name="tap_to_open_pdf">اضغط على الزر لفتح ملف PDF</string>
     <string name="recent_header">الأخيرة</string>
+    <string name="clear_history">مسح الكل</string>
+    <string name="remove_from_history">إزالة من السجل</string>
     <string name="page_number">صفحة %1$d</string>
     <string name="unknown">غير معروف</string>
 

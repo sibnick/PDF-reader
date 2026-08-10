@@ -12,6 +12,8 @@
     <string name="no_recent_files">Nessun file recente</string>
     <string name="tap_to_open_pdf">Tocca il pulsante per aprire un PDF</string>
     <string name="recent_header">Recenti</string>
+    <string name="clear_history">Cancella tutto</string>
+    <string name="remove_from_history">Rimuovi dalla cronologia</string>
     <string name="page_number">Pagina %1$d</string>
     <string name="unknown">Sconosciuto</string>
 
