@@ -12,18 +12,21 @@ android {
         applicationId = "com.nootek.pdf_reader"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
         create("release") {
-            storeFile = file(System.getenv("JKS_PATH") ?: "dummy.jks")
-            storePassword = System.getenv("JKS_PASS")
-            keyAlias = System.getenv("JKS_ALIAS")
-            keyPassword = System.getenv("JKS_PASS")
+            val path = System.getenv("JKS_PATH")
+            if (path != null) {
+                storeFile = file(path.replaceFirst("^~", System.getProperty("user.home")))
+                storePassword = System.getenv("JKS_PASS")
+                keyAlias = System.getenv("JKS_ALIAS")
+                keyPassword = System.getenv("JKS_PASS")
+            }
         }
     }
 
@@ -35,7 +38,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("release")
+            // Only apply signing if variables are actually provided
+            if (signingConfigs.getByName("release").storeFile != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
     compileOptions {
