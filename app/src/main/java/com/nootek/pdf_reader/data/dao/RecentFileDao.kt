@@ -1,0 +1,17 @@
+package com.nootek.pdf_reader.data.dao
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import com.nootek.pdf_reader.data.model.RecentFile
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface RecentFileDao {
+    @Query("SELECT * FROM recent_files ORDER BY lastAccessed DESC")
+    fun getAllRecentFiles(): Flow<List<RecentFile>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertRecentFile(recentFile: RecentFile)
+}

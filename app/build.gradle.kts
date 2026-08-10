@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.pdf_reader"
+    namespace = "com.nootek.pdf_reader"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.pdf_reader"
+        applicationId = "com.nootek.pdf_reader"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -18,11 +18,24 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file(System.getenv("JKS_PATH") ?: "dummy.jks")
+            storePassword = System.getenv("JKS_PASS")
+            keyAlias = System.getenv("JKS_ALIAS")
+            keyPassword = System.getenv("JKS_PASS")
+        }
+    }
+
     buildTypes {
         release {
-            optimization {
-                enable = false
-            }
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

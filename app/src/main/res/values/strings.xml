@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">PDF-reader</string>
+    <string name="app_name">Floaty PDF</string>
+    <string name="fgs_justification">This service maintains the floating PDF reader window to allow multitasking across other applications.</string>
 </resources>
