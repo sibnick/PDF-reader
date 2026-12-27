@@ -14,6 +14,17 @@
     <string name="recent_header">الأخيرة</string>
     <string name="clear_history">مسح الكل</string>
     <string name="remove_from_history">إزالة من السجل</string>
+    <string name="starred_header">المميزة بنجمة</string>
+    <string name="star_file">إضافة نجمة للملف</string>
+    <string name="unstar_file">إزالة النجمة من الملف</string>
+    <string name="search_files">البحث بالاسم</string>
+    <string name="clear_search">مسح البحث</string>
+    <string name="filter_all">الكل (%1$d)</string>
+    <string name="filter_starred">المميزة بنجمة (%1$d)</string>
+    <string name="no_starred_files">لا توجد ملفات مميزة بنجمة</string>
+    <string name="tap_star_to_pin">اضغط على أيقونة النجمة على أي ملف لتثبيته هنا</string>
+    <string name="no_search_results">لا توجد ملفات مطابقة</string>
+    <string name="try_different_search">جرّب اسم ملف آخر</string>
     <string name="page_number">صفحة %1$d</string>
     <string name="unknown">غير معروف</string>
 
@@ -22,6 +33,8 @@
     <string name="page_status">صفحة %1$d / %2$d</string>
     <string name="add_bookmark">إضافة إشارة مرجعية</string>
     <string name="bookmarks">الإشارات المرجعية</string>
+    <string name="enter_fullscreen">ملء الشاشة</string>
+    <string name="exit_fullscreen">الخروج من ملء الشاشة</string>
     <string name="resize">تغيير الحجم</string>
     <string name="jump_to_page">الانتقال إلى صفحة</string>
     <string name="page_range">1 - %1$d</string>

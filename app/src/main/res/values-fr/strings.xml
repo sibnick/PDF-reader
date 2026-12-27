@@ -14,6 +14,17 @@
     <string name="recent_header">Récents</string>
     <string name="clear_history">Tout effacer</string>
     <string name="remove_from_history">Supprimer de l\'historique</string>
+    <string name="starred_header">Favoris</string>
+    <string name="star_file">Ajouter aux favoris</string>
+    <string name="unstar_file">Retirer des favoris</string>
+    <string name="search_files">Rechercher par nom</string>
+    <string name="clear_search">Effacer la recherche</string>
+    <string name="filter_all">Tous (%1$d)</string>
+    <string name="filter_starred">Favoris (%1$d)</string>
+    <string name="no_starred_files">Aucun fichier favori</string>
+    <string name="tap_star_to_pin">Appuyez sur l\'étoile d\'un fichier pour l\'épingler ici</string>
+    <string name="no_search_results">Aucun fichier correspondant</string>
+    <string name="try_different_search">Essayez un autre nom de fichier</string>
     <string name="page_number">Page %1$d</string>
     <string name="unknown">Inconnu</string>
 
@@ -22,6 +33,8 @@
     <string name="page_status">Page %1$d / %2$d</string>
     <string name="add_bookmark">Ajouter un signet</string>
     <string name="bookmarks">Signets</string>
+    <string name="enter_fullscreen">Passer en plein écran</string>
+    <string name="exit_fullscreen">Quitter le plein écran</string>
     <string name="resize">Redimensionner</string>
     <string name="jump_to_page">Aller à la page</string>
     <string name="page_range">1 - %1$d</string>

@@ -10,5 +10,6 @@ data class RecentFile(
     val lastAccessed: Long = System.currentTimeMillis(),
     val currentPage: Int = 0,
     val totalPages: Int = 0,
-    val thumbnailUri: String? = null
+    val thumbnailUri: String? = null,
+    val isStarred: Boolean = false
 )

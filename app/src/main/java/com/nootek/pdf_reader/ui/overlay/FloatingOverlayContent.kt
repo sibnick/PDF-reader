@@ -27,6 +27,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
@@ -39,10 +41,12 @@ fun FloatingOverlayContent(
     viewModel: PdfViewModel,
     onUpdateLayoutParams: ( (WindowManager.LayoutParams) -> Unit ) -> Unit,
     onSetFocusable: (Boolean) -> Unit,
+    onSetFullscreen: (Boolean) -> Unit,
     onClose: () -> Unit
 ) {
     var width by remember { mutableStateOf(350.dp) }
     var height by remember { mutableStateOf(500.dp) }
+    var isFullscreen by remember { mutableStateOf(false) }
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
 
@@ -71,55 +75,135 @@ fun FloatingOverlayContent(
         onSetFocusable(showJumpDialog || showAddBookmarkDialog)
     }
 
+    val toggleFullscreen = {
+        val nextFullscreen = !isFullscreen
+        isFullscreen = nextFullscreen
+        globalOffsetX = 0f
+        onSetFullscreen(nextFullscreen)
+    }
+
+    val headerDragModifier = if (!isFullscreen) {
+        Modifier.pointerInput(Unit) {
+            detectDragGestures { change, dragAmount ->
+                change.consume()
+                onUpdateLayoutParams { params ->
+                    params.x += dragAmount.x.toInt()
+                    params.y += dragAmount.y.toInt()
+                }
+            }
+        }
+    } else {
+        Modifier
+    }
+
     Card(
-        modifier = Modifier.size(width, height),
-        shape = RoundedCornerShape(12.dp),
-        elevation = CardDefaults.cardElevation(8.dp),
+        modifier = if (isFullscreen) {
+            Modifier.fillMaxSize()
+        } else {
+            Modifier.size(width, height)
+        },
+        shape = if (isFullscreen) RoundedCornerShape(0.dp) else RoundedCornerShape(12.dp),
+        elevation = CardDefaults.cardElevation(if (isFullscreen) 0.dp else 8.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             Column(modifier = Modifier.fillMaxSize()) {
                 // Header
-                Row(
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp)
                         .background(MaterialTheme.colorScheme.primaryContainer)
-                        .pointerInput(Unit) {
-                            detectDragGestures { change, dragAmount ->
-                                change.consume()
-                                onUpdateLayoutParams { params ->
-                                    params.x += dragAmount.x.toInt()
-                                    params.y += dragAmount.y.toInt()
-                                }
+                        .then(
+                            if (isFullscreen) {
+                                Modifier.windowInsetsPadding(
+                                    WindowInsets.safeDrawing.only(
+                                        WindowInsetsSides.Top + WindowInsetsSides.Horizontal
+                                    )
+                                )
+                            } else {
+                                Modifier
                             }
-                        },
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                        )
+                        .then(headerDragModifier)
                 ) {
-                    IconButton(onClick = onClose) {
-                        Icon(Icons.Default.Close, contentDescription = stringResource(id = R.string.close), tint = MaterialTheme.colorScheme.onPrimaryContainer)
-                    }
-                    
-                    Text(
-                        text = stringResource(id = R.string.page_status, if (totalPages > 0) currentPage + 1 else 0, totalPages),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.clickable { 
-                            if (totalPages > 0) {
-                                jumpPageInput = (currentPage + 1).toString()
-                                showJumpDialog = true 
-                            }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .padding(horizontal = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        IconButton(
+                            onClick = onClose,
+                            modifier = Modifier.size(40.dp)
+                        ) {
+                            Icon(
+                                Icons.Default.Close,
+                                contentDescription = stringResource(id = R.string.close),
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
                         }
-                    )
 
-                    Row {
-                        IconButton(onClick = { if (totalPages > 0) showAddBookmarkDialog = true }) {
-                            Icon(Icons.Default.BookmarkAdd, contentDescription = stringResource(id = R.string.add_bookmark), tint = MaterialTheme.colorScheme.onPrimaryContainer)
-                        }
-                        IconButton(onClick = { showBookmarksList = !showBookmarksList }) {
-                            Icon(Icons.Default.Bookmark, contentDescription = stringResource(id = R.string.bookmarks), tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                        Text(
+                            text = stringResource(id = R.string.page_status, if (totalPages > 0) currentPage + 1 else 0, totalPages),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .weight(1f)
+                                .clickable {
+                                    if (totalPages > 0) {
+                                        jumpPageInput = (currentPage + 1).toString()
+                                        showJumpDialog = true
+                                    }
+                                }
+                        )
+
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(
+                                onClick = { if (totalPages > 0) showAddBookmarkDialog = true },
+                                modifier = Modifier.size(40.dp)
+                            ) {
+                                Icon(
+                                    Icons.Default.BookmarkAdd,
+                                    contentDescription = stringResource(id = R.string.add_bookmark),
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
+                            IconButton(
+                                onClick = { showBookmarksList = !showBookmarksList },
+                                modifier = Modifier.size(40.dp)
+                            ) {
+                                Icon(
+                                    Icons.Default.Bookmark,
+                                    contentDescription = stringResource(id = R.string.bookmarks),
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
+                            IconButton(
+                                onClick = toggleFullscreen,
+                                modifier = Modifier.size(40.dp)
+                            ) {
+                                Icon(
+                                    imageVector = if (isFullscreen) {
+                                        Icons.Default.FullscreenExit
+                                    } else {
+                                        Icons.Default.Fullscreen
+                                    },
+                                    contentDescription = stringResource(
+                                        id = if (isFullscreen) {
+                                            R.string.exit_fullscreen
+                                        } else {
+                                            R.string.enter_fullscreen
+                                        }
+                                    ),
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
                         }
                     }
                 }
@@ -130,6 +214,7 @@ fun FloatingOverlayContent(
                         .weight(1f)
                         .fillMaxWidth()
                         .background(Color.White)
+                        .then(if (isFullscreen) Modifier.navigationBarsPadding() else Modifier)
                 ) {
                     if (totalPages > 0 && pageDimensions.isNotEmpty()) {
                         LazyColumn(
@@ -167,36 +252,38 @@ fun FloatingOverlayContent(
                 }
 
                 // Bottom Resize Handle
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(24.dp)
-                        .background(MaterialTheme.colorScheme.surfaceVariant),
-                    contentAlignment = Alignment.CenterEnd
-                ) {
-                    Icon(
-                        Icons.Default.AspectRatio,
-                        contentDescription = stringResource(id = R.string.resize),
+                if (!isFullscreen) {
+                    Box(
                         modifier = Modifier
-                            .padding(end = 4.dp)
-                            .size(20.dp)
-                            .pointerInput(Unit) {
-                                detectDragGestures { change, dragAmount ->
-                                    change.consume()
-                                    with(density) {
-                                        width += dragAmount.x.toDp()
-                                        height += dragAmount.y.toDp()
-                                    }
-                                    width = width.coerceAtLeast(200.dp)
-                                    height = height.coerceAtLeast(250.dp)
-                                    
-                                    onUpdateLayoutParams { params ->
-                                        params.width = with(density) { width.roundToPx() }
-                                        params.height = with(density) { height.roundToPx() }
+                            .fillMaxWidth()
+                            .height(24.dp)
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
+                        contentAlignment = Alignment.CenterEnd
+                    ) {
+                        Icon(
+                            Icons.Default.AspectRatio,
+                            contentDescription = stringResource(id = R.string.resize),
+                            modifier = Modifier
+                                .padding(end = 4.dp)
+                                .size(20.dp)
+                                .pointerInput(Unit) {
+                                    detectDragGestures { change, dragAmount ->
+                                        change.consume()
+                                        with(density) {
+                                            width += dragAmount.x.toDp()
+                                            height += dragAmount.y.toDp()
+                                        }
+                                        width = width.coerceAtLeast(200.dp)
+                                        height = height.coerceAtLeast(250.dp)
+
+                                        onUpdateLayoutParams { params ->
+                                            params.width = with(density) { width.roundToPx() }
+                                            params.height = with(density) { height.roundToPx() }
+                                        }
                                     }
                                 }
-                            }
-                    )
+                        )
+                    }
                 }
             }
 

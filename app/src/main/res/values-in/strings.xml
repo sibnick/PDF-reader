@@ -14,6 +14,17 @@
     <string name="recent_header">Terbaru</string>
     <string name="clear_history">Hapus Semua</string>
     <string name="remove_from_history">Hapus dari riwayat</string>
+    <string name="starred_header">Berbintang</string>
+    <string name="star_file">Beri bintang file</string>
+    <string name="unstar_file">Hapus bintang file</string>
+    <string name="search_files">Cari berdasarkan nama</string>
+    <string name="clear_search">Hapus pencarian</string>
+    <string name="filter_all">Semua (%1$d)</string>
+    <string name="filter_starred">Berbintang (%1$d)</string>
+    <string name="no_starred_files">Tidak ada file berbintang</string>
+    <string name="tap_star_to_pin">Ketuk ikon bintang pada file untuk menyematkannya di sini</string>
+    <string name="no_search_results">Tidak ada file yang cocok</string>
+    <string name="try_different_search">Coba nama file lain</string>
     <string name="page_number">Halaman %1$d</string>
     <string name="unknown">Tidak dikenal</string>
 
@@ -22,6 +33,8 @@
     <string name="page_status">Halaman %1$d / %2$d</string>
     <string name="add_bookmark">Tambah Bookmark</string>
     <string name="bookmarks">Bookmark</string>
+    <string name="enter_fullscreen">Layar penuh</string>
+    <string name="exit_fullscreen">Keluar dari layar penuh</string>
     <string name="resize">Ubah Ukuran</string>
     <string name="jump_to_page">Lompat ke Halaman</string>
     <string name="page_range">1 - %1$d</string>

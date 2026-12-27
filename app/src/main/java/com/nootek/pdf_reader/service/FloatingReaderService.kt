@@ -49,6 +49,7 @@ class FloatingReaderService : LifecycleService() {
                             viewModel = pdfViewModel,
                             onUpdateLayoutParams = { overlayController.updateLayoutParams(it) },
                             onSetFocusable = { overlayController.setFocusable(it) },
+                            onSetFullscreen = { overlayController.setFullscreen(it) },
                         ) {
                             stopForeground(STOP_FOREGROUND_REMOVE)
                             stopSelf()

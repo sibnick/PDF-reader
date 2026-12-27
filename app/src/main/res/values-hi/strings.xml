@@ -14,6 +14,17 @@
     <string name="recent_header">हाल ही में</string>
     <string name="clear_history">सभी साफ़ करें</string>
     <string name="remove_from_history">इतिहास से निकालें</string>
+    <string name="starred_header">तारांकित</string>
+    <string name="star_file">फ़ाइल को स्टार करें</string>
+    <string name="unstar_file">फ़ाइल से स्टार हटाएं</string>
+    <string name="search_files">नाम से खोजें</string>
+    <string name="clear_search">खोज साफ़ करें</string>
+    <string name="filter_all">सभी (%1$d)</string>
+    <string name="filter_starred">तारांकित (%1$d)</string>
+    <string name="no_starred_files">कोई तारांकित फ़ाइल नहीं</string>
+    <string name="tap_star_to_pin">फ़ाइल को यहाँ पिन करने के लिए स्टार आइकन पर टैप करें</string>
+    <string name="no_search_results">कोई मेल खाने वाली फ़ाइल नहीं</string>
+    <string name="try_different_search">कोई अन्य फ़ाइल नाम आज़माएँ</string>
     <string name="page_number">पृष्ठ %1$d</string>
     <string name="unknown">अज्ञात</string>
 
@@ -22,6 +33,8 @@
     <string name="page_status">पृष्ठ %1$d / %2$d</string>
     <string name="add_bookmark">बुकमार्क जोड़ें</string>
     <string name="bookmarks">बुकमार्क</string>
+    <string name="enter_fullscreen">फ़ुलस्क्रीन में खोलें</string>
+    <string name="exit_fullscreen">फ़ुलस्क्रीन से बाहर निकलें</string>
     <string name="resize">आकार बदलें</string>
     <string name="jump_to_page">पृष्ठ पर जाएँ</string>
     <string name="page_range">1 - %1$d</string>

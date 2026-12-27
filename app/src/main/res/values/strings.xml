@@ -14,8 +14,19 @@
     <string name="no_recent_files">No recent files</string>
     <string name="tap_to_open_pdf">Tap the button to open a PDF</string>
     <string name="recent_header">Recent</string>
+    <string name="starred_header">Starred</string>
     <string name="clear_history">Clear All</string>
     <string name="remove_from_history">Remove from history</string>
+    <string name="star_file">Star file</string>
+    <string name="unstar_file">Unstar file</string>
+    <string name="search_files">Search by name</string>
+    <string name="clear_search">Clear search</string>
+    <string name="filter_all">All (%1$d)</string>
+    <string name="filter_starred">Starred (%1$d)</string>
+    <string name="no_starred_files">No starred files</string>
+    <string name="tap_star_to_pin">Tap the star icon on a file to pin it here</string>
+    <string name="no_search_results">No matching files</string>
+    <string name="try_different_search">Try a different file name</string>
     <string name="page_number">Page %1$d</string>
     <string name="unknown">Unknown</string>
 
@@ -24,6 +35,8 @@
     <string name="page_status">Page %1$d / %2$d</string>
     <string name="add_bookmark">Add Bookmark</string>
     <string name="bookmarks">Bookmarks</string>
+    <string name="enter_fullscreen">Enter fullscreen</string>
+    <string name="exit_fullscreen">Exit fullscreen</string>
     <string name="resize">Resize</string>
     <string name="jump_to_page">Jump to Page</string>
     <string name="page_range">1 - %1$d</string>

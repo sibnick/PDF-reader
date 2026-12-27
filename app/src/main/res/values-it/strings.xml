@@ -14,6 +14,17 @@
     <string name="recent_header">Recenti</string>
     <string name="clear_history">Cancella tutto</string>
     <string name="remove_from_history">Rimuovi dalla cronologia</string>
+    <string name="starred_header">Preferiti</string>
+    <string name="star_file">Aggiungi ai preferiti</string>
+    <string name="unstar_file">Rimuovi dai preferiti</string>
+    <string name="search_files">Cerca per nome</string>
+    <string name="clear_search">Cancella ricerca</string>
+    <string name="filter_all">Tutti (%1$d)</string>
+    <string name="filter_starred">Preferiti (%1$d)</string>
+    <string name="no_starred_files">Nessun file preferito</string>
+    <string name="tap_star_to_pin">Tocca l\'icona a stella su un file per fissarlo qui</string>
+    <string name="no_search_results">Nessun file corrispondente</string>
+    <string name="try_different_search">Prova un altro nome di file</string>
     <string name="page_number">Pagina %1$d</string>
     <string name="unknown">Sconosciuto</string>
 
@@ -22,6 +33,8 @@
     <string name="page_status">Pagina %1$d / %2$d</string>
     <string name="add_bookmark">Aggiungi segnalibro</string>
     <string name="bookmarks">Segnalibri</string>
+    <string name="enter_fullscreen">Schermo intero</string>
+    <string name="exit_fullscreen">Esci da schermo intero</string>
     <string name="resize">Ridimensiona</string>
     <string name="jump_to_page">Vai alla pagina</string>
     <string name="page_range">1 - %1$d</string>

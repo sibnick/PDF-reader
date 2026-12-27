@@ -19,10 +19,50 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 
+internal data class OverlayWindowBounds(
+    val x: Int,
+    val y: Int,
+    val width: Int,
+    val height: Int
+)
+
+internal class FullscreenBoundsTracker {
+    private var savedBounds: OverlayWindowBounds? = null
+    var isFullscreen: Boolean = false
+        private set
+
+    fun enterFullscreen(currentBounds: OverlayWindowBounds): OverlayWindowBounds {
+        if (!isFullscreen) {
+            savedBounds = currentBounds
+            isFullscreen = true
+        }
+        return OverlayWindowBounds(
+            x = 0,
+            y = 0,
+            width = WindowManager.LayoutParams.MATCH_PARENT,
+            height = WindowManager.LayoutParams.MATCH_PARENT
+        )
+    }
+
+    fun exitFullscreen(): OverlayWindowBounds? {
+        if (!isFullscreen) return null
+        isFullscreen = false
+        val restored = savedBounds
+        savedBounds = null
+        return restored
+    }
+
+    fun reset() {
+        savedBounds = null
+        isFullscreen = false
+    }
+}
+
 class OverlayController(private val context: Context) : LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
 
     private val windowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     private var overlayView: View? = null
+    private val fullscreenBoundsTracker = FullscreenBoundsTracker()
 
     private val lifecycleRegistry = LifecycleRegistry(this)
     private val savedStateRegistryController = SavedStateRegistryController.create(this)
@@ -70,6 +110,7 @@ class OverlayController(private val context: Context) : LifecycleOwner, ViewMode
             windowManager.removeView(it)
             overlayView = null
         }
+        fullscreenBoundsTracker.reset()
     }
 
     fun updateLayoutParams(update: (WindowManager.LayoutParams) -> Unit) {
@@ -77,6 +118,29 @@ class OverlayController(private val context: Context) : LifecycleOwner, ViewMode
             val params = view.layoutParams as WindowManager.LayoutParams
             update(params)
             windowManager.updateViewLayout(view, params)
+        }
+    }
+
+    fun setFullscreen(fullscreen: Boolean) {
+        updateLayoutParams { params ->
+            val targetBounds = if (fullscreen) {
+                fullscreenBoundsTracker.enterFullscreen(
+                    OverlayWindowBounds(
+                        x = params.x,
+                        y = params.y,
+                        width = params.width,
+                        height = params.height
+                    )
+                )
+            } else {
+                fullscreenBoundsTracker.exitFullscreen()
+            }
+            targetBounds?.let { bounds ->
+                params.x = bounds.x
+                params.y = bounds.y
+                params.width = bounds.width
+                params.height = bounds.height
+            }
         }
     }
 

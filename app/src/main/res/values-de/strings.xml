@@ -14,6 +14,17 @@
     <string name="recent_header">Aktuell</string>
     <string name="clear_history">Alles löschen</string>
     <string name="remove_from_history">Aus dem Verlauf entfernen</string>
+    <string name="starred_header">Markiert</string>
+    <string name="star_file">Datei markieren</string>
+    <string name="unstar_file">Markierung entfernen</string>
+    <string name="search_files">Nach Namen suchen</string>
+    <string name="clear_search">Suche löschen</string>
+    <string name="filter_all">Alle (%1$d)</string>
+    <string name="filter_starred">Markiert (%1$d)</string>
+    <string name="no_starred_files">Keine markierten Dateien</string>
+    <string name="tap_star_to_pin">Tippe auf das Sternsymbol einer Datei, um sie hier anzuheften</string>
+    <string name="no_search_results">Keine passenden Dateien</string>
+    <string name="try_different_search">Versuche einen anderen Dateinamen</string>
     <string name="page_number">Seite %1$d</string>
     <string name="unknown">Unbekannt</string>
 
@@ -22,6 +33,8 @@
     <string name="page_status">Seite %1$d / %2$d</string>
     <string name="add_bookmark">Lesezeichen hinzufügen</string>
     <string name="bookmarks">Lesezeichen</string>
+    <string name="enter_fullscreen">Vollbild öffnen</string>
+    <string name="exit_fullscreen">Vollbild beenden</string>
     <string name="resize">Größe ändern</string>
     <string name="jump_to_page">Zu Seite springen</string>
     <string name="page_range">1 - %1$d</string>
